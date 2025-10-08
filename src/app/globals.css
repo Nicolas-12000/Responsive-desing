@@ -3,24 +3,63 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Netflix UI specific variables */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --sidebar-bg: #ffffff;
+  --card-bg: #ffffff;
+  --card-hover-bg: #f9fafb;
+  --search-bg: #f9fafb;
+  --header-bg: #ffffff;
+  --text-primary: #171717;
+  --text-secondary: #6b7280;
+  --netflix-red: #e50914;
+  --netflix-red-hover: #b91c1c;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --background: #0f0f0f;
+  --foreground: #f5f5f5;
+
+  /* Netflix UI specific variables in dark mode */
+  --bg-primary: #121212;
+  --bg-secondary: #0f0f0f;
+  --sidebar-bg: #1a1a1a;
+  --card-bg: #1a1a1a;
+  --card-hover-bg: #262626;
+  --search-bg: #262626;
+  --header-bg: #1a1a1a;
+  --text-primary: #f5f5f5;
+  --text-secondary: #a1a1aa;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Base styles */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Hide scrollbars globally but keep scrolling functional
+   - Works in Chrome/Safari/Edge (WebKit/Blink), Firefox and IE/Edge legacy
+   - Applies to scrollable elements (html, body and all children)
+*/
+html, body, * {
+  /* Firefox */
+  scrollbar-width: none;
+  /* IE 10+ */
+  -ms-overflow-style: none;
+}
+
+/* WebKit browsers */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* Optional: ensure scroll behavior on mobile is smooth */
+body {
+  -webkit-overflow-scrolling: touch;
 }
